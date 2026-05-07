@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>प्रधानमंत्री मुद्रा योजना - Scratch & Win</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --main:#ff7b00;
+  --dark:#0c0c0c;
+  --green:#00994d;
+  --purple:#311b92;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(180deg,#000,#111,#1b1b1b);
+  color:#fff;
+  overflow-x:hidden;
+  padding:10px;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:url('images/toran.png') repeat-x bottom;
+  background-size:350px;
+  opacity:.25;
+  pointer-events:none;
+}
+
+.main-box{
+  width:100%;
+  max-width:390px;
+  margin:auto;
+}
+
+.top-banner{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  border:3px solid rgba(255,255,255,.15);
+  box-shadow:0 10px 40px rgba(255,123,0,.25);
+  margin-bottom:18px;
+}
+
+.top-banner img{
+  width:100%;
+  display:block;
+}
+
+.live-tag{
+  position:absolute;
+  top:12px;
+  left:12px;
+  background:red;
+  color:#fff;
+  padding:5px 12px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:700;
+  animation:blink 1s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:.5}
+}
+
+.card{
+  position:relative;
+  overflow:hidden;
+  border-radius:30px;
+  background:linear-gradient(180deg,#1f1f1f,#101010);
+  border:2px solid rgba(255,255,255,.1);
+  box-shadow:0 15px 50px rgba(0,0,0,.5);
+}
+
+.card::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,rgba(255,123,0,.15),transparent,rgba(0,153,77,.15));
+}
+
+.logo-strip{
+  position:relative;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+  padding:14px;
+  flex-wrap:wrap;
+}
+
+.logo-strip img{
+  width:52px;
+  height:52px;
+  object-fit:contain;
+  background:#fff;
+  border-radius:14px;
+  padding:5px;
+}
+
+.title{
+  position:relative;
+  text-align:center;
+  padding:0 15px 10px;
+}
+
+.title h1{
+  font-size:25px;
+  line-height:1.4;
+  font-weight:800;
+  color:#fff;
+}
+
+.title h1 span{
+  color:#ff9800;
+}
+
+.sub{
+  margin-top:8px;
+  font-size:15px;
+  color:#ddd;
+}
+
+.image-area{
+  position:relative;
+  width:100%;
+  aspect-ratio:1/1;
+  overflow:hidden;
+}
+
+#winnerImg{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+#scratchCanvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  z-index:5;
+  touch-action:none;
+}
+
+.badge{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:linear-gradient(90deg,#ff9800,#ff5722);
+  padding:8px 16px;
+  border-radius:50px;
+  font-size:13px;
+  font-weight:700;
+  z-index:9;
+  box-shadow:0 4px 20px rgba(255,87,34,.5);
+}
+
+.bottom-content{
+  position:relative;
+  padding:20px 16px 24px;
+  text-align:center;
+}
+
+.win-title{
+  display:inline-block;
+  background:linear-gradient(90deg,#ff9800,#ff5722);
+  padding:10px 22px;
+  border-radius:50px;
+  font-weight:800;
+  font-size:20px;
+  margin-bottom:14px;
+  box-shadow:0 5px 25px rgba(255,152,0,.4);
+}
+
+#amountText{
+  font-size:40px;
+  font-weight:800;
+  margin-bottom:18px;
+  color:#00ff95;
+  text-shadow:0 0 20px rgba(0,255,149,.5);
+}
+
+.claim-btn{
+  width:100%;
+  border:none;
+  border-radius:18px;
+  padding:16px;
+  font-size:18px;
+  font-weight:800;
+  color:#fff;
+  cursor:pointer;
+  background:linear-gradient(90deg,#311b92,#512da8,#7b1fa2);
+  box-shadow:0 10px 30px rgba(123,31,162,.5);
+  transition:.3s;
+  display:none;
+}
+
+.claim-btn:hover{
+  transform:translateY(-3px) scale(1.02);
+}
+
+.payment-box{
+  margin-top:22px;
+  background:#fff;
+  border-radius:20px;
+  padding:16px;
+}
+
+.payment-box h3{
+  color:#000;
+  margin-bottom:15px;
+}
+
+.payment-icons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+
+.payment-icons img{
+  width:80px;
+  object-fit:contain;
+}
+
+.bottom-banner{
+  margin-top:20px;
+  overflow:hidden;
+  border-radius:22px;
+  border:2px solid rgba(255,255,255,.1);
+  box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+
+.bottom-banner img{
+  width:100%;
+  display:block;
+}
+
+.notice{
+  margin-top:18px;
+  text-align:center;
+  color:#ccc;
+  font-size:12px;
+  line-height:1.7;
+}
+
+@media(max-width:420px){
+  .title h1{
+    font-size:21px;
+  }
+
+  #amountText{
+    font-size:34px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="main-box">
+
+  <!-- TOP -->
+  <div class="top-banner">
+    <div class="live-tag">● LIVE</div>
+    <img src="images/Top.jpg" alt="Top Banner">
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card">
+
+    <div class="logo-strip">
+      <img src="images/bjp-logo.png" alt="Logo 1">
+      <img src="images/googlepay.png" alt="Google Pay">
+      <img src="images/phonepe.png" alt="PhonePe">
+      <img src="images/icici.png" alt="ICICI">
+    </div>
+
+    <div class="title">
+      <h1>
+        प्रधानमंत्री <span>मुद्रा योजना</span><br>
+        Scratch & Win Offer
+      </h1>
+
+      <div class="sub">
+        हर बार अलग रैंडम इनाम, ₹1999 से ₹10000 के बीच
+      </div>
+    </div>
+
+    <!-- SCRATCH -->
+    <div class="image-area" id="imageArea">
+
+      <div class="badge">🎁 WINNER</div>
+
+      <img src="images/Mid.png" id="winnerImg" alt="Winner Image">
+
+      <canvas id="scratchCanvas"></canvas>
+    </div>
+
+    <div class="bottom-content">
+
+      <div class="win-title">🎉 बधाई हो 🎉</div>
+
+      <div id="amountText">Scratch Here</div>
+
+      <button class="claim-btn" id="claimBtn">
+        💰 Claim via UPI
+      </button>
+
+      <div class="payment-box">
+        <h3>Payment Supported</h3>
+
+        <div class="payment-icons">
+          <img src="images/googlepay.png" alt="Google Pay">
+          <img src="images/phonepe.png" alt="PhonePe">
+          <img src="images/icici.png" alt="ICICI">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BOTTOM -->
+  <div class="bottom-banner">
+    <img src="images/Bot.jpg" alt="Bottom Banner">
+  </div>
+
+  <div class="notice">
+    सुरक्षित भुगतान • तेज़ ट्रांसफर • UPI सपोर्टेड
+  </div>
+
+</div>
+
+<script>
+// Change these if needed
+const UPI_ID = "paytm.s1mava0@pty";     // your UPI ID
+const PAYEE_NAME = "Rocky Kandar";   // receiver name
+// Random amount between 1999 and 10000
+const prize = Math.floor(Math.random() * (10000 - 1999 + 1)) + 1999;
+
+const canvas = document.getElementById('scratchCanvas');
+const ctx = canvas.getContext('2d');
+const imageArea = document.getElementById('imageArea');
+const amountText = document.getElementById('amountText');
+const claimBtn = document.getElementById('claimBtn');
+
+let isDrawing = false;
+let revealed = false;
+
+function setupCanvas(){
+  const rect = imageArea.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = Math.floor(rect.width * dpr);
+  canvas.height = Math.floor(rect.height * dpr);
+  canvas.style.width = rect.width + 'px';
+  canvas.style.height = rect.height + 'px';
+
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.clearRect(0,0,rect.width,rect.height);
+
+  const gradient = ctx.createLinearGradient(0,0,rect.width,rect.height);
+  gradient.addColorStop(0,'#9e9e9e');
+  gradient.addColorStop(1,'#616161');
+
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0,0,rect.width,rect.height);
+
+  for(let i=0;i<120;i++){
+    ctx.beginPath();
+    ctx.fillStyle='rgba(255,255,255,.12)';
+    ctx.arc(
+      Math.random()*rect.width,
+      Math.random()*rect.height,
+      Math.random()*20,
+      0,
+      Math.PI*2
+    );
+    ctx.fill();
+  }
+
+  ctx.fillStyle='#fff';
+  ctx.font='bold 28px Poppins';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.fillText('SCRATCH HERE', rect.width/2, rect.height/2);
+}
+
+setupCanvas();
+window.addEventListener('resize', setupCanvas);
+
+function getPosition(e){
+  const rect = canvas.getBoundingClientRect();
+  let x, y;
+  if(e.touches && e.touches[0]){
+    x = e.touches[0].clientX - rect.left;
+    y = e.touches[0].clientY - rect.top;
+  } else {
+    x = e.clientX - rect.left;
+    y = e.clientY - rect.top;
+  }
+  return {x, y};
+}
+
+function scratch(e){
+  if(!isDrawing || revealed) return;
+
+  const pos = getPosition(e);
+
+  ctx.globalCompositeOperation = 'destination-out';
+  ctx.beginPath();
+  ctx.arc(pos.x, pos.y, 28, 0, Math.PI*2);
+  ctx.fill();
+}
+
+function checkReveal(){
+  if(revealed) return;
+
+  const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  let cleared = 0;
+
+  for(let i=3; i<imageData.data.length; i+=4){
+    if(imageData.data[i] === 0){
+      cleared++;
+    }
+  }
+
+  const percent = cleared / (canvas.width * canvas.height) * 100;
+
+  if(percent > 40){
+    revealed = true;
+
+    canvas.style.transition = '.5s';
+    canvas.style.opacity = '0';
+
+    setTimeout(()=>{
+      canvas.style.display='none';
+    },500);
+
+    amountText.innerHTML = '₹' + prize;
+    claimBtn.style.display = 'block';
+  }
+}
+
+canvas.addEventListener('mousedown', ()=>{ isDrawing = true; });
+canvas.addEventListener('mousemove', scratch);
+canvas.addEventListener('mouseup', ()=>{
+  isDrawing = false;
+  checkReveal();
+});
+canvas.addEventListener('mouseleave', ()=>{
+  isDrawing = false;
+  checkReveal();
+});
+
+canvas.addEventListener('touchstart', (e)=>{
+  e.preventDefault();
+  isDrawing = true;
+  scratch(e);
+}, {passive:false});
+
+canvas.addEventListener('touchmove', (e)=>{
+  e.preventDefault();
+  scratch(e);
+}, {passive:false});
+
+canvas.addEventListener('touchend', (e)=>{
+  e.preventDefault();
+  isDrawing = false;
+  checkReveal();
+}, {passive:false});
+
+claimBtn.addEventListener('click', ()=>{
+  const upiLink =
+    `upi://pay?pa=${encodeURIComponent(UPI_ID)}` +
+    `&pn=${encodeURIComponent(PAYEE_NAME)}` +
+    `&am=${encodeURIComponent(prize)}` +
+    `&cu=INR` +
+    `&tn=${encodeURIComponent('Prize Claim / Payment')}`;
+
+  window.location.href = upiLink;
+});
+</script>
+
+</body>
+</html>
